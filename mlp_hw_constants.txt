@@ -1,0 +1,18 @@
+MLP Architecture: 64-16-10
+
+W1 weights: 1024
+W2 weights: 160
+Total weights: 1184
+
+Bias 1: 16
+Bias 2: 10
+Total biases: 26
+
+Q31 multiplier M1: 2678870
+Requantization shift: 31
+
+W1 address = neuron * 64 + input
+W2 address = 1024 + output * 16 + hidden
+
+Bias 1 address = neuron
+Bias 2 address = 16 + output

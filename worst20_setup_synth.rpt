@@ -1,0 +1,1804 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Dec 12 16:13:41 2026
+| Host         : 0ngtrumxahoiden running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 20 -nworst 1 -path_type full -input_pins -file D:/FPGA_MLP/worst20_setup_synth.rpt
+| Design       : mlp_top
+| Device       : 7a35ti-csg324
+| Speed File   : -1L  PRODUCTION 1.23 2018-06-13
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.023ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.213ns  (logic 6.390ns (62.565%)  route 3.823ns (37.435%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    12.382 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[1]
+                         net (fo=1, unplaced)         0.800    13.182    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[29]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.629    12.159    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.159    
+                         arrival time                         -13.182    
+  -------------------------------------------------------------------
+                         slack                                 -1.023    
+
+Slack (VIOLATED) :        -1.007ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[14]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.194ns  (logic 6.371ns (62.495%)  route 3.823ns (37.505%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    12.363 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[3]
+                         net (fo=4, unplaced)         0.800    13.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[31]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[14])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -13.163    
+  -------------------------------------------------------------------
+                         slack                                 -1.007    
+
+Slack (VIOLATED) :        -1.007ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[15]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.194ns  (logic 6.371ns (62.495%)  route 3.823ns (37.505%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    12.363 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[3]
+                         net (fo=4, unplaced)         0.800    13.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[31]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[15])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -13.163    
+  -------------------------------------------------------------------
+                         slack                                 -1.007    
+
+Slack (VIOLATED) :        -1.007ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[16]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.194ns  (logic 6.371ns (62.495%)  route 3.823ns (37.505%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    12.363 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[3]
+                         net (fo=4, unplaced)         0.800    13.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[31]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[16])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -13.163    
+  -------------------------------------------------------------------
+                         slack                                 -1.007    
+
+Slack (VIOLATED) :        -1.007ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[17]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.194ns  (logic 6.371ns (62.495%)  route 3.823ns (37.505%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    12.363 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[3]
+                         net (fo=4, unplaced)         0.800    13.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[31]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[17])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -13.163    
+  -------------------------------------------------------------------
+                         slack                                 -1.007    
+
+Slack (VIOLATED) :        -0.930ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[13]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.121ns  (logic 6.298ns (62.224%)  route 3.823ns (37.776%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    12.290 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[2]
+                         net (fo=1, unplaced)         0.800    13.090    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[30]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[13])
+                                                     -0.628    12.160    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.160    
+                         arrival time                         -13.090    
+  -------------------------------------------------------------------
+                         slack                                 -0.930    
+
+Slack (VIOLATED) :        -0.909ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[8]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.099ns  (logic 6.276ns (62.142%)  route 3.823ns (37.858%))
+  Logic Levels:           12  (CARRY4=7 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    12.268 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/O[1]
+                         net (fo=1, unplaced)         0.800    13.068    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[25]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[8])
+                                                     -0.629    12.159    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.159    
+                         arrival time                         -13.068    
+  -------------------------------------------------------------------
+                         slack                                 -0.909    
+
+Slack (VIOLATED) :        -0.906ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[11]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.100ns  (logic 6.277ns (62.146%)  route 3.823ns (37.854%))
+  Logic Levels:           13  (CARRY4=8 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.034 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    12.034    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/CI
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    12.269 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_1/O[0]
+                         net (fo=1, unplaced)         0.800    13.069    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[28]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[11])
+                                                     -0.625    12.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.163    
+                         arrival time                         -13.069    
+  -------------------------------------------------------------------
+                         slack                                 -0.906    
+
+Slack (VIOLATED) :        -0.893ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[10]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.080ns  (logic 6.257ns (62.071%)  route 3.823ns (37.929%))
+  Logic Levels:           12  (CARRY4=7 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    12.249 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/O[3]
+                         net (fo=1, unplaced)         0.800    13.049    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[27]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[10])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -13.049    
+  -------------------------------------------------------------------
+                         slack                                 -0.893    
+
+Slack (VIOLATED) :        -0.816ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[9]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.007ns  (logic 6.184ns (61.794%)  route 3.823ns (38.206%))
+  Logic Levels:           12  (CARRY4=7 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    12.176 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/O[2]
+                         net (fo=1, unplaced)         0.800    12.976    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[26]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[9])
+                                                     -0.628    12.160    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.160    
+                         arrival time                         -12.976    
+  -------------------------------------------------------------------
+                         slack                                 -0.816    
+
+Slack (VIOLATED) :        -0.795ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[4]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.985ns  (logic 6.162ns (61.710%)  route 3.823ns (38.290%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    12.154 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/O[1]
+                         net (fo=1, unplaced)         0.800    12.954    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[21]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[4])
+                                                     -0.629    12.159    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.159    
+                         arrival time                         -12.954    
+  -------------------------------------------------------------------
+                         slack                                 -0.795    
+
+Slack (VIOLATED) :        -0.792ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[7]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.986ns  (logic 6.163ns (61.714%)  route 3.823ns (38.286%))
+  Logic Levels:           12  (CARRY4=7 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.920 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.920    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/CI
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    12.155 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_2/O[0]
+                         net (fo=1, unplaced)         0.800    12.955    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[24]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[7])
+                                                     -0.625    12.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.163    
+                         arrival time                         -12.955    
+  -------------------------------------------------------------------
+                         slack                                 -0.792    
+
+Slack (VIOLATED) :        -0.779ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[6]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.966ns  (logic 6.143ns (61.637%)  route 3.823ns (38.363%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    12.135 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/O[3]
+                         net (fo=1, unplaced)         0.800    12.935    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[23]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[6]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[6])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -12.935    
+  -------------------------------------------------------------------
+                         slack                                 -0.779    
+
+Slack (VIOLATED) :        -0.702ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[5]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.893ns  (logic 6.070ns (61.354%)  route 3.823ns (38.646%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    12.062 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/O[2]
+                         net (fo=1, unplaced)         0.800    12.862    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[22]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[5])
+                                                     -0.628    12.160    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.160    
+                         arrival time                         -12.862    
+  -------------------------------------------------------------------
+                         slack                                 -0.702    
+
+Slack (VIOLATED) :        -0.678ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[3]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.872ns  (logic 6.049ns (61.272%)  route 3.823ns (38.728%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_11_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.806 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CO[3]
+                         net (fo=1, unplaced)         0.000    11.806    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    12.041 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg_reg_i_3/O[0]
+                         net (fo=1, unplaced)         0.800    12.841    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[20]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[3])
+                                                     -0.625    12.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.163    
+                         arrival time                         -12.841    
+  -------------------------------------------------------------------
+                         slack                                 -0.678    
+
+Slack (VIOLATED) :        -0.646ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[0]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.836ns  (logic 6.013ns (61.130%)  route 3.823ns (38.870%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    11.657 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/CO[3]
+                         net (fo=1, unplaced)         0.000    11.657    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    12.005 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/O[1]
+                         net (fo=1, unplaced)         0.800    12.805    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[17]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[0])
+                                                     -0.629    12.159    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.159    
+                         arrival time                         -12.805    
+  -------------------------------------------------------------------
+                         slack                                 -0.646    
+
+Slack (VIOLATED) :        -0.630ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[2]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.817ns  (logic 5.994ns (61.055%)  route 3.823ns (38.945%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    11.657 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/CO[3]
+                         net (fo=1, unplaced)         0.000    11.657    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.986 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/O[3]
+                         net (fo=1, unplaced)         0.800    12.786    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[19]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[2]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[2])
+                                                     -0.632    12.156    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.156    
+                         arrival time                         -12.786    
+  -------------------------------------------------------------------
+                         slack                                 -0.630    
+
+Slack (VIOLATED) :        -0.553ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[1]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.744ns  (logic 5.921ns (60.763%)  route 3.823ns (39.237%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    11.657 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/CO[3]
+                         net (fo=1, unplaced)         0.000    11.657    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    11.913 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/O[2]
+                         net (fo=1, unplaced)         0.800    12.713    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[18]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg/B[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[1])
+                                                     -0.628    12.160    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg_reg
+  -------------------------------------------------------------------
+                         required time                         12.160    
+                         arrival time                         -12.713    
+  -------------------------------------------------------------------
+                         slack                                 -0.553    
+
+Slack (VIOLATED) :        -0.529ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg0/B[16]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.723ns  (logic 5.900ns (60.678%)  route 3.823ns (39.322%))
+  Logic Levels:           11  (CARRY4=6 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.929 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     9.929    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    10.258 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1/O[3]
+                         net (fo=34, unplaced)        0.691    10.949    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__1_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    11.256 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13/O
+                         net (fo=1, unplaced)         0.000    11.256    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_13_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    11.657 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/CO[3]
+                         net (fo=1, unplaced)         0.000    11.657    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/CI
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    11.892 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_3/O[0]
+                         net (fo=1, unplaced)         0.800    12.692    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[16]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg0/B[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[16])
+                                                     -0.625    12.163    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg0
+  -------------------------------------------------------------------
+                         required time                         12.163    
+                         arrival time                         -12.692    
+  -------------------------------------------------------------------
+                         slack                                 -0.529    
+
+Slack (VIOLATED) :        -0.329ns  (required time - arrival time)
+  Source:                 U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg0/B[13]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.519ns  (logic 5.758ns (60.487%)  route 3.761ns (39.513%))
+  Logic Levels:           10  (CARRY4=5 LUT2=1 LUT3=1 LUT4=2 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.708ns = ( 12.708 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.969ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                         propagated clock network latency
+                                                      2.969     2.969    
+                         RAMB18E1                     0.000     2.969 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/CLKARDCLK
+                         RAMB18E1 (Prop_ramb18e1_CLKARDCLK_DOADO[2])
+                                                      2.454     5.423 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_WEIGHT_MEMORY/U_WEIGHT_ROM/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_7SERIES.NO_BMM_INFO.SP.SIMPLE_PRIM18.ram/DOADO[2]
+                         net (fo=16, unplaced)        0.800     6.222    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/douta[2]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/I1
+                         LUT2 (Prop_lut2_I1_O)        0.124     6.346 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8/O
+                         net (fo=1, unplaced)         0.449     6.795    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/I3
+                         LUT6 (Prop_lut6_I3_O)        0.124     6.919 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_INPUT_BUFFER/ARG__0_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     6.919    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/S[3]
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     7.320 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry/CO[3]
+                         net (fo=1, unplaced)         0.009     7.329    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/CI
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329     7.658 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0/O[3]
+                         net (fo=2, unplaced)         0.432     8.090    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__0_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/I0
+                         LUT3 (Prop_lut3_I0_O)        0.332     8.422 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4/O
+                         net (fo=2, unplaced)         0.643     9.065    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_4_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/I3
+                         LUT4 (Prop_lut4_I3_O)        0.332     9.397 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8/O
+                         net (fo=1, unplaced)         0.000     9.397    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_i_8_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/S[0]
+                         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.606    10.003 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0/O[3]
+                         net (fo=2, unplaced)         0.629    10.632    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/ARG__85_carry__0_n_4
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_17/I0
+                         LUT4 (Prop_lut4_I0_O)        0.307    10.939 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_17/O
+                         net (fo=1, unplaced)         0.000    10.939    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_17_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_5/S[3]
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    11.340 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_5/CO[3]
+                         net (fo=1, unplaced)         0.000    11.340    U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_5_n_0
+                                                                      r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/CI
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    11.688 r  U_HIDDEN_LAYER/U_HIDDEN_NEURON/U_MAC_ENGINE/product_reg0_i_4/O[1]
+                         net (fo=1, unplaced)         0.800    12.488    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/acc_reg[13]
+                         DSP48E1                                      r  U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg0/B[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                         propagated clock network latency
+                                                      2.708    12.708    
+                         clock pessimism              0.116    12.824    
+                         clock uncertainty           -0.035    12.788    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[13])
+                                                     -0.629    12.159    U_HIDDEN_LAYER/U_ACTIVATION_PIPE/product_reg0
+  -------------------------------------------------------------------
+                         required time                         12.159    
+                         arrival time                         -12.488    
+  -------------------------------------------------------------------
+                         slack                                 -0.329    
+
+
+
+

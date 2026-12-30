@@ -1,0 +1,47 @@
+# Python virtual environments
+/.venv/
+/.venv-1/*
+!/.venv-1/*.py
+!/.venv-1/.gitignore
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Vivado generated & build directories
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.jou
+*.backup.log
+
+# Keep main Vivado block design HDL wrapper and final bitstream
+!Vivado/MLP_FPGA/MLP_FPGA.runs/
+Vivado/MLP_FPGA/MLP_FPGA.runs/*
+!Vivado/MLP_FPGA/MLP_FPGA.runs/impl_1/
+Vivado/MLP_FPGA/MLP_FPGA.runs/impl_1/*
+!Vivado/MLP_FPGA/MLP_FPGA.runs/impl_1/design_1_wrapper.bit
+
+!Vivado/MLP_FPGA/MLP_FPGA.gen/
+Vivado/MLP_FPGA/MLP_FPGA.gen/*
+!Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/
+Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/*
+!Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/
+Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/*
+!Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/design_1/
+Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/design_1/*
+!Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/design_1/hdl/
+Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/design_1/hdl/*
+!Vivado/MLP_FPGA/MLP_FPGA.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
