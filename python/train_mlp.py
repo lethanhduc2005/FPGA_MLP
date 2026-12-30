@@ -1,5 +1,9 @@
 
 import numpy as np
+from pathlib import Path
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
@@ -106,7 +110,7 @@ print("Total parameters:", total_weights + total_biases)
 # ==========================================
 
 np.savez(
-    "mlp_weights_float.npz",
+    MODELS_DIR / "mlp_weights_float.npz",
     W1=W1,
     b1=b1,
     W2=W2,
@@ -114,4 +118,4 @@ np.savez(
 )
 
 print("\nWeights saved successfully!")
-print("File: mlp_weights_float.npz")
+print("File:", MODELS_DIR / "mlp_weights_float.npz")

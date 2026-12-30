@@ -1,7 +1,11 @@
 
 import numpy as np
+from pathlib import Path
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ==========================================
 # 1. LOAD DATASET
@@ -24,7 +28,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 2. LOAD FLOAT MODEL
 # ==========================================
 
-float_data = np.load("mlp_weights_float.npz")
+float_data = np.load(MODELS_DIR / "mlp_weights_float.npz")
 
 W1_float = float_data["W1"]
 b1_float = float_data["b1"]
@@ -36,7 +40,7 @@ b2_float = float_data["b2"]
 # 3. LOAD INT8 WEIGHTS
 # ==========================================
 
-int8_data = np.load("mlp_weights_int8.npz")
+int8_data = np.load(MODELS_DIR / "mlp_weights_int8.npz")
 
 W1_int8 = int8_data["W1"]
 W2_int8 = int8_data["W2"]
@@ -48,7 +52,7 @@ S_W2 = float(int8_data["S_W2"])
 # 4. LOAD CALIBRATION PARAMETERS
 # ==========================================
 
-params = np.load("mlp_activation_params.npz")
+params = np.load(MODELS_DIR / "mlp_activation_params.npz")
 
 S_X = float(params["S_X"])
 S_H = float(params["S_H"])
@@ -174,7 +178,7 @@ print("Clipping percentage:",
 # ==========================================
 
 np.savez(
-    "mlp_weights_int8_full.npz",
+    MODELS_DIR / "mlp_weights_int8_full.npz",
     W1=W1_int8,
     W2=W2_int8,
     b1=b1_int32,

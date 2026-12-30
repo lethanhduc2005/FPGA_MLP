@@ -2,11 +2,15 @@
 import numpy as np
 from pathlib import Path
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+MODELS_DIR = DATA_DIR / "models"
+MEMORY_DIR = DATA_DIR / "memory"
+
 # ==========================================
 # 1. LOAD ORIGINAL EXPORTED ARRAYS
 # ==========================================
 
-data = np.load("mlp_weights_int8_full.npz")
+data = np.load(MODELS_DIR / "mlp_weights_int8_full.npz")
 
 W1 = data["W1"]
 W2 = data["W2"]
@@ -70,8 +74,8 @@ def read_mem(filename, bits):
 # 4. READ MEM FILES
 # ==========================================
 
-actual_weights = read_mem("weights_int8.mem", 8)
-actual_biases = read_mem("biases_int32.mem", 32)
+actual_weights = read_mem(MEMORY_DIR / "weights_int8.mem", 8)
+actual_biases = read_mem(MEMORY_DIR / "biases_int32.mem", 32)
 
 # ==========================================
 # 5. CHECK MEMORY DEPTH
@@ -134,8 +138,8 @@ def read_coe(filename, bits):
     )
 
 
-coe_weights = read_coe("weights_int8.coe", 8)
-coe_biases = read_coe("biases_int32.coe", 32)
+coe_weights = read_coe(MEMORY_DIR / "weights_int8.coe", 8)
+coe_biases = read_coe(MEMORY_DIR / "biases_int32.coe", 32)
 
 assert np.array_equal(coe_weights, expected_weights)
 assert np.array_equal(coe_biases, expected_biases)

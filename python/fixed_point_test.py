@@ -1,8 +1,11 @@
 
 import numpy as np
+from pathlib import Path
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
 
 # Load calibration data
-params = np.load("mlp_activation_params.npz")
+params = np.load(MODELS_DIR / "mlp_activation_params.npz")
 
 S_B1 = float(params["S_B1"])
 S_H = float(params["S_H"])

@@ -1,7 +1,11 @@
 
 import numpy as np
+from pathlib import Path
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ==========================================
 # 1. LOAD DATASET
@@ -23,7 +27,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 2. LOAD FLOAT MODEL
 # ==========================================
 
-f = np.load("mlp_weights_float.npz")
+f = np.load(MODELS_DIR / "mlp_weights_float.npz")
 
 W1_float = f["W1"]
 b1_float = f["b1"]
@@ -34,7 +38,7 @@ b2_float = f["b2"]
 # 3. LOAD INT8 MODEL
 # ==========================================
 
-q = np.load("mlp_weights_int8_full.npz")
+q = np.load(MODELS_DIR / "mlp_weights_int8_full.npz")
 
 W1 = q["W1"].astype(np.int64)
 b1 = q["b1"].astype(np.int64)
@@ -143,7 +147,7 @@ print("Output accumulator range:",
 # ==========================================
 
 np.savez(
-    "mlp_fixed_point_params.npz",
+    MODELS_DIR / "mlp_fixed_point_params.npz",
     M1=np.int64(M1),
     SHIFT=np.int32(31),
     S_B2=np.float32(S_B2)

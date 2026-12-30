@@ -1,7 +1,10 @@
 
 import numpy as np
+from pathlib import Path
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
 
 # ==========================================
 # 1. LOAD DATASET
@@ -24,7 +27,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 2. LOAD INT8 MODEL PARAMETERS
 # ==========================================
 
-weights = np.load("mlp_weights_int8_full.npz")
+weights = np.load(MODELS_DIR / "mlp_weights_int8_full.npz")
 
 W1 = weights["W1"].astype(np.int32)
 b1 = weights["b1"].astype(np.int32)

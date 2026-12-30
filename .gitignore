@@ -1,8 +1,6 @@
 # Python virtual environments
 /.venv/
-/.venv-1/*
-!/.venv-1/*.py
-!/.venv-1/.gitignore
+/.venv-1/
 
 # Python cache
 __pycache__/

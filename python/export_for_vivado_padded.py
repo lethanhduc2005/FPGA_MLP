@@ -2,11 +2,16 @@
 import numpy as np
 from pathlib import Path
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+MODELS_DIR = DATA_DIR / "models"
+MEMORY_DIR = DATA_DIR / "memory"
+MEMORY_DIR.mkdir(parents=True, exist_ok=True)
+
 # ==========================================
 # 1. LOAD VERIFIED DATA
 # ==========================================
 
-data = np.load("mlp_weights_int8_full.npz")
+data = np.load(MODELS_DIR / "mlp_weights_int8_full.npz")
 
 W1 = data["W1"]
 W2 = data["W2"]
@@ -70,11 +75,11 @@ def export_coe(filename, values, bits):
         + ";\n"
     )
 
-    Path(filename + ".coe").write_text(
+    (MEMORY_DIR / (filename + ".coe")).write_text(
         content, encoding="ascii"
     )
 
-    Path(filename + ".mem").write_text(
+    (MEMORY_DIR / (filename + ".mem")).write_text(
         "\n".join(hex_values) + "\n",
         encoding="ascii"
     )

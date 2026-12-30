@@ -5,6 +5,11 @@ from pathlib import Path
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+MODELS_DIR = DATA_DIR / "models"
+TEST_VECTOR_DIR = DATA_DIR / "test_vectors"
+TEST_VECTOR_DIR.mkdir(parents=True, exist_ok=True)
+
 # ==========================================
 # 1. LOAD DATASET
 # ==========================================
@@ -26,8 +31,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 2. LOAD QUANTIZED MODEL
 # ==========================================
 
-q = np.load("mlp_weights_int8_full.npz")
-fixed = np.load("mlp_fixed_point_params.npz")
+q = np.load(MODELS_DIR / "mlp_weights_int8_full.npz")
+fixed = np.load(MODELS_DIR / "mlp_fixed_point_params.npz")
 
 W1 = q["W1"].astype(np.int64)
 W2 = q["W2"].astype(np.int64)
@@ -138,7 +143,7 @@ package mlp_test_vector_pkg is
 end package mlp_test_vector_pkg;
 """
 
-Path("mlp_test_vector_pkg.vhd").write_text(
+(TEST_VECTOR_DIR / "mlp_test_vector_pkg.vhd").write_text(
     package_text.strip() + "\n",
     encoding="utf-8"
 )

@@ -1,7 +1,11 @@
 
 import numpy as np
+from pathlib import Path
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ==========================================
 # 1. LOAD DATASET
@@ -24,7 +28,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 2. LOAD FLOAT BIASES
 # ==========================================
 
-float_data = np.load("mlp_weights_float.npz")
+float_data = np.load(MODELS_DIR / "mlp_weights_float.npz")
 
 b1 = float_data["b1"]
 
@@ -32,7 +36,7 @@ b1 = float_data["b1"]
 # 3. LOAD INT8 WEIGHTS
 # ==========================================
 
-int8_data = np.load("mlp_weights_int8.npz")
+int8_data = np.load(MODELS_DIR / "mlp_weights_int8.npz")
 
 W1_int8 = int8_data["W1"]
 S_W1 = float(int8_data["S_W1"])
@@ -104,7 +108,7 @@ activation_error = np.abs(
 # ==========================================
 
 np.savez(
-    "mlp_activation_params.npz",
+    MODELS_DIR / "mlp_activation_params.npz",
     S_X=np.float32(S_X),
     S_H=np.float32(S_H),
     S_B1=np.float32(S_B1),

@@ -1,8 +1,12 @@
 
 import numpy as np
+from pathlib import Path
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. Load original FLOAT weights
-data = np.load("mlp_weights_float.npz")
+data = np.load(MODELS_DIR / "mlp_weights_float.npz")
 
 W1 = data["W1"]
 b1 = data["b1"]
@@ -25,7 +29,7 @@ W2_int8 = np.clip(
 # 4. Save INT8 weights and their scales
 # Biases remain FLOAT32 for now
 np.savez(
-    "mlp_weights_int8.npz",
+    MODELS_DIR / "mlp_weights_int8.npz",
     W1=W1_int8,
     W2=W2_int8,
     b1=b1,

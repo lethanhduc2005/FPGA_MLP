@@ -2,12 +2,18 @@
 import numpy as np
 from pathlib import Path
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+MODELS_DIR = DATA_DIR / "models"
+MEMORY_DIR = DATA_DIR / "memory"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+MEMORY_DIR.mkdir(parents=True, exist_ok=True)
+
 # ==========================================
 # 1. LOAD QUANTIZED MODEL
 # ==========================================
 
-data = np.load("mlp_weights_int8_full.npz")
-fixed = np.load("mlp_fixed_point_params.npz")
+data = np.load(MODELS_DIR / "mlp_weights_int8_full.npz")
+fixed = np.load(MODELS_DIR / "mlp_fixed_point_params.npz")
 
 W1 = data["W1"]
 W2 = data["W2"]
@@ -89,7 +95,7 @@ def export_memory(filename, values, bits):
     ]
 
     # Plain HEX: one memory word per line
-    Path(filename + ".mem").write_text(
+    (MEMORY_DIR / (filename + ".mem")).write_text(
         "\n".join(hex_values) + "\n",
         encoding="ascii"
     )
@@ -102,7 +108,7 @@ def export_memory(filename, values, bits):
         + ";\n"
     )
 
-    Path(filename + ".coe").write_text(
+    (MEMORY_DIR / (filename + ".coe")).write_text(
         coe_content,
         encoding="ascii"
     )
@@ -145,7 +151,7 @@ Bias 1 address = neuron
 Bias 2 address = 16 + output
 """
 
-Path("mlp_hw_constants.txt").write_text(
+(MODELS_DIR / "mlp_hw_constants.txt").write_text(
     constants.strip() + "\n",
     encoding="utf-8"
 )

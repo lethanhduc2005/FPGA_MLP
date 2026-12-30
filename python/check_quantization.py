@@ -1,14 +1,17 @@
 
 import numpy as np
+from pathlib import Path
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "data" / "models"
 
 # Load FLOAT weights
-float_data = np.load("mlp_weights_float.npz")
+float_data = np.load(MODELS_DIR / "mlp_weights_float.npz")
 
 W1_float = float_data["W1"]
 W2_float = float_data["W2"]
 
 # Load INT8 weights
-int8_data = np.load("mlp_weights_int8.npz")
+int8_data = np.load(MODELS_DIR / "mlp_weights_int8.npz")
 
 W1_int8 = int8_data["W1"]
 W2_int8 = int8_data["W2"]
